@@ -1,0 +1,14 @@
+services:
+  postgres:
+    image: postgis/postgis:16-3.4
+    environment:
+      POSTGRES_USER: sammy
+      POSTGRES_PASSWORD: sammy_local_password
+      POSTGRES_DB: sammy_logistics
+    ports: ["5432:5432"]
+    volumes: ["sammy_pg:/var/lib/postgresql/data"]
+  redis:
+    image: redis:7-alpine
+    ports: ["6379:6379"]
+volumes:
+  sammy_pg:
